@@ -1,0 +1,5 @@
+Batch 1 loads no assets. Reserved layout for later batches:
+assets/models/aircraft/*.glb   assets/models/vehicles/*.glb
+assets/liveries/<aircraft>/{albedo,normal,metalrough}.png
+assets/env/*.hdr   assets/audio/   assets/scenarios/*.json
+Check each downloaded model's licence before redistributing it.

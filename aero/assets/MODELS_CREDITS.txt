@@ -1,0 +1,1 @@
+Aircraft models (*.acm) converted from https://github.com/Flightradar24/fr24-3d-models commit dd53267690c6a4ecbb290a3acf0284333a5d68a9, GPL-2.0. Original .glb files and sources are there; convert.py rebuilds the .acm files.

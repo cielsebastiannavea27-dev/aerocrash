@@ -1,0 +1,42 @@
+0|ground|0|calm|Before takeoff checklist when you are ready.
+1|ground|0|calm|Weather looks alright. Bit of a breeze out there.
+2|ground|0|calm|Did you manage to get any breakfast?
+3|ground|0|calm|Flaps set, trim set. Anything I missed?
+4|ground|1|calm|Going through it now.
+5|ground|1|calm|Checklist complete.
+6|ground|1|calm|Just coffee. Terrible coffee.
+7|ground|1|calm|No, we are good. All green.
+8|climb|0|calm|Positive climb. Gear up.
+9|climb|0|calm|Nice and smooth today.
+10|climb|0|calm|Watch the speed, and clean her up.
+11|climb|1|calm|Gear up.
+12|climb|1|calm|Yeah. Long may it last.
+13|climb|1|calm|Speed checks. Flaps coming in.
+14|approach|0|calm|Okay, field in sight. Gear down, landing checks.
+15|approach|0|calm|Little high. I will bring it down.
+16|approach|0|calm|Wind is pushing us a bit.
+17|approach|1|calm|Gear down, three green.
+18|approach|1|calm|Sink rate looks fine for now.
+19|approach|1|calm|I see it. Stay with it.
+20|failure|0|worried|What was that?
+21|failure|0|worried|Whoa. Did you feel that?
+22|failure|0|worried|Something is wrong. Something just went.
+23|failure|0|worried|Hang on. Those readings do not make sense.
+24|failure|1|worried|I do not know. I do not know yet.
+25|failure|1|worried|Yeah, I felt it. Checking.
+26|failure|1|worried|Okay. Fly the airplane first.
+27|failure|1|worried|I have got warnings everywhere.
+28|danger|0|panic|Sink rate! Pull up!
+29|danger|0|panic|We are too low! Too low!
+30|danger|0|panic|Come on, come on, come on!
+31|danger|0|panic|She is not answering! I cannot hold it!
+32|danger|1|panic|Power! Give me everything!
+33|danger|1|panic|Pull! Pull with me!
+34|danger|1|panic|I am trying! I am trying!
+35|danger|1|panic|Brace! Brace! Brace!
+36|after|0|panic|Are you okay? Talk to me!
+37|after|0|panic|We are down. We are down. Get them out!
+38|after|0|worried|Fire. I can see fire.
+39|after|1|worried|I am here. I am alright, I think.
+40|after|1|panic|Evacuate! Evacuate! Leave everything!
+41|after|1|worried|Shut it all down and go.
