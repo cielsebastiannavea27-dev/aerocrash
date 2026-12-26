@@ -1,0 +1,37 @@
+name: Build AeroCrash HTML5
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'aero/**'
+      - 'mobile_controls.html'
+      - '.github/workflows/build.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+
+      - name: Compile AeroCrash C++ to WebAssembly
+        working-directory: aero
+        run: |
+          em++ src/*.cpp -Isrc -o index.html -O3 \
+            -s USE_SDL=2 \
+            -s USE_FREETYPE=1 \
+            -s FULL_ES3=1 \
+            -s ALLOW_MEMORY_GROWTH=1 \
+            --preload-file assets
+
+      - name: Inject Mobile Controls
+        run: cat mobile_controls.html >> aero/index.html
+
+      - name: Package itch.io ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: aerocrash-web
+          path: |
+            aero/index.html
+            aero/index.js
+            aero/index.wasm
+            aero/index.data
