@@ -1,0 +1,76 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  html, body { touch-action: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  #mobile-controls { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+  .touch-btn {
+    pointer-events: auto; position: absolute; background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5); color: white; font-family: monospace;
+    font-weight: bold; border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 14px;
+  }
+  .touch-btn:active { background: rgba(255, 200, 0, 0.5); }
+  #stick-zone {
+    pointer-events: auto; position: absolute; right: 30px; bottom: 30px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(255, 255, 255, 0.4);
+  }
+  #stick-nub {
+    position: absolute; left: 45px; top: 45px; width: 50px; height: 50px;
+    border-radius: 50%; background: rgba(255, 255, 255, 0.6);
+  }
+</style>
+
+<div id="mobile-controls">
+  <div class="touch-btn" style="left:25px; bottom:130px; width:65px; height:55px;" data-key="w" data-code="KeyW" data-keycode="87">THR +</div>
+  <div class="touch-btn" style="left:25px; bottom:60px; width:65px; height:55px;" data-key="s" data-code="KeyS" data-keycode="83">THR -</div>
+  <div class="touch-btn" style="left:105px; bottom:130px; width:65px; height:55px;" data-key="g" data-code="KeyG" data-keycode="71">GEAR</div>
+  <div class="touch-btn" style="left:105px; bottom:60px; width:65px; height:55px;" data-key="c" data-code="KeyC" data-keycode="67">CAM</div>
+  <div class="touch-btn" style="left:185px; bottom:60px; width:65px; height:55px;" data-key="b" data-code="KeyB" data-keycode="66">BRAKE</div>
+  <div id="stick-zone"><div id="stick-nub"></div></div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas') || document.querySelector('canvas');
+  function sendKey(type, key, code, keyCode) {
+    const evt = new KeyboardEvent(type, { key, code, keyCode, which: keyCode, bubbles: true });
+    window.dispatchEvent(evt);
+    if (canvas) canvas.dispatchEvent(evt);
+  }
+  document.querySelectorAll('.touch-btn').forEach(btn => {
+    const { key, code, keycode } = btn.dataset;
+    btn.addEventListener('touchstart', e => { e.preventDefault(); sendKey('keydown', key, code, Number(keycode)); });
+    btn.addEventListener('touchend', e => { e.preventDefault(); sendKey('keyup', key, code, Number(keycode)); });
+  });
+  const zone = document.getElementById('stick-zone');
+  const nub = document.getElementById('stick-nub');
+  const activeDirs = { up: false, down: false, left: false, right: false };
+  const map = {
+    up: ['ArrowUp', 'ArrowUp', 38],
+    down: ['ArrowDown', 'ArrowDown', 40],
+    left: ['ArrowLeft', 'ArrowLeft', 37],
+    right: ['ArrowRight', 'ArrowRight', 39]
+  };
+  function updateStick(touch) {
+    const rect = zone.getBoundingClientRect();
+    const dx = Math.max(-45, Math.min(45, touch.clientX - (rect.left + 70)));
+    const dy = Math.max(-45, Math.min(45, touch.clientY - (rect.top + 70)));
+    nub.style.transform = `translate(${dx}px, ${dy}px)`;
+    const dirs = { up: dy < -15, down: dy > 15, left: dx < -15, right: dx > 15 };
+    for (const d in dirs) {
+      if (dirs[d] !== activeDirs[d]) {
+        activeDirs[d] = dirs[d];
+        sendKey(dirs[d] ? 'keydown' : 'keyup', ...map[d]);
+      }
+    }
+  }
+  zone.addEventListener('touchstart', e => { e.preventDefault(); updateStick(e.changedTouches[0]); });
+  zone.addEventListener('touchmove', e => { e.preventDefault(); updateStick(e.changedTouches[0]); });
+  zone.addEventListener('touchend', e => {
+    e.preventDefault();
+    nub.style.transform = 'translate(0px, 0px)';
+    for (const d in activeDirs) {
+      if (activeDirs[d]) { activeDirs[d] = false; sendKey('keyup', ...map[d]); }
+    }
+  });
+</script>
+
